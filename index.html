@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Back soon · ib.tools</title>
-<meta name="description" content="ib.tools is taking a short break for a security check-up and a move to a new home. Back soon.">
+<title>Back soon</title>
+<meta name="description" content="This site is taking a short break for a security check-up and a move to a new home. Back soon.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 14v16c0 15 10 25 24 30 14-5 24-15 24-30V14z' fill='%2300c389'/%3E%3C/svg%3E">
 <style>
@@ -144,18 +144,17 @@
 
   <div class="eyebrow"><span class="dot"></span> Back soon</div>
   <h1>We&rsquo;re getting a <span class="grad">security check-up</span></h1>
-  <p class="lede">The tools are taking a short break while they&rsquo;re reviewed and then moved to a new, permanent home. Nothing&rsquo;s wrong. We&rsquo;re just being careful. Thanks for your patience.</p>
+  <p class="lede">This site is taking a short break while it&rsquo;s reviewed and then moved to a new, permanent home. Nothing&rsquo;s wrong. We&rsquo;re just being careful. Thanks for your patience.</p>
 
-  <ul class="hosts" aria-label="Affected sites">
-    <li id="host-a">ib.tools</li>
-    <li id="host-b">stage.ib.tools</li>
+  <ul class="hosts" aria-label="Affected site">
+    <li id="host">this site</li>
   </ul>
 
   <section class="card" aria-label="Progress">
     <div class="bar" role="progressbar" aria-label="Maintenance in progress" aria-valuetext="In progress"><i></i></div>
     <div class="status"><span id="quip">Polishing the padlocks&hellip;</span><strong>In progress</strong></div>
     <ul class="steps">
-      <li class="done"><b>Pause</b>Tools taken offline</li>
+      <li class="done"><b>Pause</b>Taken offline for now</li>
       <li class="now"><b>Review</b>Security check-up</li>
       <li><b>Move</b>New permanent home</li>
     </ul>
@@ -184,13 +183,11 @@
       setTimeout(function () { i = (i + 1) % quips.length; el.textContent = quips[i]; el.style.opacity = 1; }, 350);
     }, 3200);
   }
-  // Name the site the visitor actually came to. On any other host (a preview, GitHub Pages) both names are listed.
+  // Name whichever site the visitor actually came to, so the same page works on any hostname pointed at it.
   var host = (location.hostname || "").toLowerCase().replace(/^www\./, "");
-  if (host === "ib.tools" || host === "stage.ib.tools") {
+  if (host) {
     document.title = "Back soon \u00b7 " + host;
-    document.getElementById("host-a").textContent = host;
-    var other = document.getElementById("host-b");
-    other.parentNode.removeChild(other);
+    document.getElementById("host").textContent = host;
   }
   var shield = document.getElementById("shield");
   shield.addEventListener("click", function () {
