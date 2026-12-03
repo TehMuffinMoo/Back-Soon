@@ -17,3 +17,10 @@ GitHub Pages cannot send an HTTP 503, so search engines see a normal page. The p
 ## Change the wording
 
 Edit the text in `index.html` (the heading, the paragraph under it and the `quips` list at the bottom).
+
+## Host it on Cloudflare Pages
+
+1. In the Cloudflare dashboard, open **Workers & Pages → Create → Pages → Connect to Git** and choose this repository.
+2. Build settings: framework **None**, build command empty, output directory `/` (the repository root). Deploy.
+3. Under the project's **Custom domains**, add each hostname (for example `ib.tools` and `stage.ib.tools`). If the domain's DNS is on Cloudflare the records are created for you; otherwise add the `CNAME` shown.
+4. `functions/_middleware.js` makes every response an HTTP 503 with `Retry-After`, so uptime monitors and search engines treat it as a temporary outage. `_headers` adds a few response headers. Delete `functions/` to serve a plain 200 instead.
