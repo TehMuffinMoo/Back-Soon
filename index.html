@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back soon · ib.tools</title>
+<meta name="description" content="ib.tools is taking a short break for a security check-up and a move to a new home. Back soon.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 14v16c0 15 10 25 24 30 14-5 24-15 24-30V14z' fill='%2300c389'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b1220;
+    --bg2: #101a2e;
+    --card: #131f36;
+    --line: #223253;
+    --text: #e8eefc;
+    --muted: #9fb0d0;
+    --accent: #00c389;
+    --accent2: #4cc2ff;
+    --warn: #ffc857;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f3f7ff;
+      --bg2: #e6eefc;
+      --card: #ffffff;
+      --line: #cfdaf0;
+      --text: #0f1b33;
+      --muted: #4a5d82;
+      --accent: #00996c;
+      --accent2: #0b7fc4;
+      --warn: #b7791f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+      var(--bg);
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+  main { width: 100%; max-width: 720px; text-align: center; position: relative; }
+
+  .stage { position: relative; width: 220px; height: 220px; margin: 0 auto 8px; }
+  .shield { width: 100%; height: 100%; cursor: pointer; filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--accent) 35%, transparent)); transition: transform .2s; }
+  .shield:active { transform: scale(.96); }
+  .shield.boing { animation: boing .7s cubic-bezier(.3,1.6,.5,1); }
+  .float { animation: float 4.5s ease-in-out infinite; transform-origin: 50% 50%; }
+  .gear { transform-box: fill-box; transform-origin: center; }
+  .g1 { animation: spin 9s linear infinite; }
+  .g2 { animation: spin 6s linear infinite reverse; }
+  .wrench { transform-box: fill-box; transform-origin: 20% 80%; animation: tinker 2.2s ease-in-out infinite; }
+  .spark { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .spark:nth-of-type(2) { animation-delay: .8s; }
+  .spark:nth-of-type(3) { animation-delay: 1.5s; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @keyframes tinker { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(12deg); } }
+  @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes boing { 0% { transform: scale(1); } 30% { transform: scale(1.14) rotate(-4deg); } 60% { transform: scale(.94) rotate(3deg); } 100% { transform: scale(1); } }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warn) 60%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
+
+  h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 14px; letter-spacing: -.02em; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: clamp(1rem, 2.4vw, 1.18rem); color: var(--muted); line-height: 1.6; margin: 0 auto 26px; max-width: 34em; }
+
+  .hosts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 26px; padding: 0; list-style: none; }
+  .hosts li {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem;
+    background: var(--card); border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .hosts li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; text-align: left; }
+  .bar { height: 10px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); overflow: hidden; }
+  .bar > i {
+    display: block; height: 100%; width: 38%; border-radius: inherit;
+    background: repeating-linear-gradient(135deg, var(--accent) 0 12px, color-mix(in srgb, var(--accent) 70%, var(--accent2)) 12px 24px);
+    background-size: 34px 34px; animation: stripes 1s linear infinite, grow 7s ease-in-out infinite alternate;
+  }
+  @keyframes stripes { to { background-position: 34px 0; } }
+  @keyframes grow { from { width: 34%; } to { width: 71%; } }
+  .status { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: .92rem; color: var(--muted); }
+  .status strong { color: var(--text); font-weight: 600; }
+  #quip { min-height: 1.4em; transition: opacity .35s; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .steps li { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: .85rem; color: var(--muted); }
+  .steps b { display: block; color: var(--text); margin-bottom: 2px; }
+  .steps .done b::after { content: " ✓"; color: var(--accent); }
+  .steps .now b::after { content: " …"; color: var(--warn); }
+
+  footer { margin-top: 26px; font-size: .85rem; color: var(--muted); }
+  footer a { color: var(--accent2); }
+
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .stage { width: 180px; height: 180px; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .bar > i { width: 55%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="stage" aria-hidden="true">
+    <svg id="shield" class="shield" viewBox="0 0 220 220" role="img" aria-label="A shield being polished">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/>
+        </linearGradient>
+      </defs>
+      <g class="float">
+        <path d="M110 18 36 46v50c0 50 32 84 74 100 42-16 74-50 74-100V46z" fill="url(#sg)"/>
+        <path d="M110 34 52 56v40c0 40 25 69 58 83 33-14 58-43 58-83V56z" fill="var(--bg)" opacity=".28"/>
+        <g class="gear g1"><circle cx="92" cy="104" r="19" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="7 6" opacity=".95"/><circle cx="92" cy="104" r="9" fill="#fff"/></g>
+        <g class="gear g2"><circle cx="128" cy="130" r="14" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="6 5" opacity=".9"/><circle cx="128" cy="130" r="6" fill="#fff"/></g>
+        <g class="wrench"><rect x="132" y="60" width="9" height="46" rx="4.5" fill="#fff" transform="rotate(35 136 83)"/><circle cx="153" cy="55" r="11" fill="#fff"/><circle cx="153" cy="55" r="5" fill="var(--accent2)"/></g>
+      </g>
+      <path class="spark" d="M24 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--warn)"/>
+      <path class="spark" d="M190 150l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="var(--accent2)"/>
+      <path class="spark" d="M178 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--accent)"/>
+    </svg>
+  </div>
+
+  <div class="eyebrow"><span class="dot"></span> Back soon</div>
+  <h1>We&rsquo;re getting a <span class="grad">security check-up</span></h1>
+  <p class="lede">The tools are taking a short break while they&rsquo;re reviewed and then moved to a new, permanent home. Nothing&rsquo;s wrong. We&rsquo;re just being careful. Thanks for your patience.</p>
+
+  <ul class="hosts" aria-label="Affected sites">
+    <li>ib.tools</li>
+    <li>stage.ib.tools</li>
+  </ul>
+
+  <section class="card" aria-label="Progress">
+    <div class="bar" role="progressbar" aria-label="Maintenance in progress" aria-valuetext="In progress"><i></i></div>
+    <div class="status"><span id="quip">Polishing the padlocks&hellip;</span><strong>In progress</strong></div>
+    <ul class="steps">
+      <li class="done"><b>Pause</b>Tools taken offline</li>
+      <li class="now"><b>Review</b>Security check-up</li>
+      <li><b>Move</b>New permanent home</li>
+    </ul>
+  </section>
+
+  <footer>Need something urgently? Contact your Infoblox representative.</footer>
+</main>
+
+<script>
+(function () {
+  var quips = [
+    "Polishing the padlocks…",
+    "Counting the bits, twice…",
+    "Teaching the firewall new tricks…",
+    "Convincing the packets to queue politely…",
+    "Checking behind the DNS records…",
+    "Reading the fine print…",
+    "Tightening some very small bolts…",
+    "Asking the servers to move house…"
+  ];
+  var el = document.getElementById("quip"), i = 0;
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still) {
+    setInterval(function () {
+      el.style.opacity = 0;
+      setTimeout(function () { i = (i + 1) % quips.length; el.textContent = quips[i]; el.style.opacity = 1; }, 350);
+    }, 3200);
+  }
+  var shield = document.getElementById("shield");
+  shield.addEventListener("click", function () {
+    shield.classList.remove("boing"); void shield.getBoundingClientRect(); shield.classList.add("boing");
+    i = (i + 1) % quips.length; el.textContent = quips[i];
+  });
+})();
+</script>
+</body>
+</html>
