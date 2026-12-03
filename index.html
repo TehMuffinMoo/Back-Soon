@@ -147,8 +147,8 @@
   <p class="lede">The tools are taking a short break while they&rsquo;re reviewed and then moved to a new, permanent home. Nothing&rsquo;s wrong. We&rsquo;re just being careful. Thanks for your patience.</p>
 
   <ul class="hosts" aria-label="Affected sites">
-    <li>ib.tools</li>
-    <li>stage.ib.tools</li>
+    <li id="host-a">ib.tools</li>
+    <li id="host-b">stage.ib.tools</li>
   </ul>
 
   <section class="card" aria-label="Progress">
@@ -161,7 +161,7 @@
     </ul>
   </section>
 
-  <footer>Need something urgently? Contact your Infoblox representative.</footer>
+  <footer>Need something urgently? Contact Mat Cox.</footer>
 </main>
 
 <script>
@@ -183,6 +183,14 @@
       el.style.opacity = 0;
       setTimeout(function () { i = (i + 1) % quips.length; el.textContent = quips[i]; el.style.opacity = 1; }, 350);
     }, 3200);
+  }
+  // Name the site the visitor actually came to. On any other host (a preview, GitHub Pages) both names are listed.
+  var host = (location.hostname || "").toLowerCase().replace(/^www\./, "");
+  if (host === "ib.tools" || host === "stage.ib.tools") {
+    document.title = "Back soon \u00b7 " + host;
+    document.getElementById("host-a").textContent = host;
+    var other = document.getElementById("host-b");
+    other.parentNode.removeChild(other);
   }
   var shield = document.getElementById("shield");
   shield.addEventListener("click", function () {
