@@ -9,7 +9,7 @@ It is one self-contained file, [`public/index.html`](public/index.html): no buil
 The page is in `public/`, and `src/index.js` serves it with an HTTP 503 and `Retry-After`, configured by `wrangler.jsonc`.
 
 1. In the Cloudflare dashboard, open **Workers & Pages → Create → Import a repository** and choose this repository. Leave the build command empty and the deploy command as `npx wrangler deploy`.
-2. Under the Worker's **Settings → Domains & Routes**, add each hostname as a **Custom domain** (for example `ib.tools` and `stage.ib.tools`). If the domain's DNS is on Cloudflare the records are created for you.
+2. Under the Worker's **Settings → Domains & Routes**, add each hostname as a **Custom domain** (for example `example.com` and `sub.example.com`). If the domain's DNS is on Cloudflare the records are created for you.
 3. `curl -I https://<hostname>` should show `503` and `retry-after`.
 
 To serve a plain 200 instead, delete `src/` and the `main` and `run_worker_first` lines in `wrangler.jsonc`.
