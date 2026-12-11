@@ -1,6 +1,6 @@
 # Back-Soon
 
-A holding page for any site that is down for a security review and move to a new home. It shows the hostname the visitor came to, so the same page works for `ib.tools`, `stage.ib.tools` or any other name pointed at it.
+A holding page for any site that is down for a security review and move to a new home. It shows the hostname the visitor came to, so the same page works for `example.com`, `sub.example.com` or any other name pointed at it.
 
 It is one self-contained file, [`public/index.html`](public/index.html): no build step, no external requests, and it adapts to light and dark mode, small screens and reduced-motion settings.
 
