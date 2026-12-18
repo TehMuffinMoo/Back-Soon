@@ -82,6 +82,8 @@
   h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 14px; letter-spacing: -.02em; }
   h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lede { font-size: clamp(1rem, 2.4vw, 1.18rem); color: var(--muted); line-height: 1.6; margin: 0 auto 26px; max-width: 34em; }
+  .new-home { display: inline-block; margin: 0 0 26px; color: var(--accent2); font-weight: 700; }
+  .new-home[hidden] { display: none; }
 
   .hosts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 26px; padding: 0; list-style: none; }
   .hosts li {
@@ -144,7 +146,8 @@
 
   <div class="eyebrow"><span class="dot"></span> Back soon</div>
   <h1>We&rsquo;re getting a <span class="grad">security check-up</span></h1>
-  <p class="lede">This site is taking a short break while it&rsquo;s reviewed and then moved to a new, permanent home. Nothing&rsquo;s wrong. We&rsquo;re just being careful. Thanks for your patience.</p>
+  <p class="lede">This site is taking a short break while it&rsquo;s reviewed. We&rsquo;ve found a new, permanent home and will share updates here. Nothing&rsquo;s wrong. We&rsquo;re just being careful. Thanks for your patience.</p>
+  <a id="new-home" class="new-home" hidden>Visit our new home &rarr;</a>
 
   <ul class="hosts" aria-label="Affected site">
     <li id="host">this site</li>

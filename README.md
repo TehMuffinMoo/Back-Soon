@@ -14,6 +14,21 @@ The page is in `public/`, and `src/index.js` serves it with an HTTP 503 and `Ret
 
 To serve a plain 200 instead, delete `src/` and the `main` and `run_worker_first` lines in `wrangler.jsonc`.
 
+## Link to a new home
+
+Set `REDIRECT_URLS` in `wrangler.jsonc` to map each incoming hostname to its new URL, then redeploy:
+
+```json
+"vars": {
+  "REDIRECT_URLS": {
+    "example.com": "https://new.example.com/",
+    "sub.example.com": "https://new.example.com/app"
+  }
+}
+```
+
+Hostnames are matched exactly, so configure `www.example.com` separately if needed. Destinations must be absolute HTTP or HTTPS URLs without credentials. Visitors see a link to the configured URL; they are not redirected automatically, and their original path and query are not appended. The page continues to return 503 while the security review is underway. Hosts without a destination show the original page; invalid configuration is logged and no link is shown. Leave the object empty to disable all links.
+
 ## Change the wording
 
 Edit the text in `public/index.html` (the heading, the paragraph under it and the `quips` list at the bottom).
