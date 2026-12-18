@@ -2,9 +2,7 @@
   "name": "back-soon",
   "main": "src/index.js",
   "compatibility_date": "2025-09-01",
-  "vars": {
-    "REDIRECT_URLS": {}
-  },
+  "keep_vars": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

@@ -1,10 +1,28 @@
-// Serves the holding page for every request, as an HTTP 503 with Retry-After, so uptime monitors and search engines see a
-// temporary outage rather than a normal page. To serve a plain 200, delete this file and the "main" and "run_worker_first"
-// lines in wrangler.jsonc.
 export default {
   async fetch(request, env) {
-    let page = await env.ASSETS.fetch(new Request(new URL("/", request.url), { method: "GET" }));
-    const destinations = env.REDIRECT_URLS;
+    const mode = env.PAGE_MODE;
+    if (mode !== undefined && mode !== "review" && mode !== "moved") {
+      console.error("PAGE_MODE must be 'review' or 'moved'; serving the review page");
+    }
+    const moved = mode === "moved";
+    let page = await env.ASSETS.fetch(new Request(new URL(moved ? "/moved" : "/", request.url), { method: "GET" }));
+    if (!page.ok) {
+      console.error(`Could not load the ${moved ? "moved" : "review"} page: ${page.status}`);
+      return new Response(request.method === "HEAD" ? null : "Unable to load the page", {
+        status: 500,
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
+
+    let destinations = env.REDIRECT_URLS;
+    if (typeof destinations === "string") {
+      try {
+        destinations = JSON.parse(destinations);
+      } catch (error) {
+        console.error("REDIRECT_URLS must contain valid JSON:", error);
+        destinations = undefined;
+      }
+    }
     const hostname = new URL(request.url).hostname;
     let rewritten = false;
 
@@ -41,8 +59,13 @@ export default {
       headers.delete("ETag");
       headers.delete("Last-Modified");
     }
-    headers.set("Retry-After", "3600");
+    if (moved) headers.delete("Retry-After");
+    else headers.set("Retry-After", "3600");
     headers.set("Cache-Control", "no-store");
-    return new Response(request.method === "HEAD" ? null : page.body, { status: 503, statusText: "Service Unavailable", headers });
+    return new Response(request.method === "HEAD" ? null : page.body, {
+      status: moved ? 200 : 503,
+      statusText: moved ? "OK" : "Service Unavailable",
+      headers,
+    });
   },
 };
